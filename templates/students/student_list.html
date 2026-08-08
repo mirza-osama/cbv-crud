@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Students
+
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+<h2>
+
+Students
+
+</h2>
+
+<a
+href="{% url 'student_create' %}"
+class="btn btn-success">
+
+Add Student
+
+</a>
+
+</div>
+
+<form method="GET" class="mb-3">
+
+<div class="input-group">
+
+<input
+
+type="text"
+
+name="search"
+
+value="{{ request.GET.search }}"
+
+class="form-control"
+
+placeholder="Search Student">
+
+<button
+
+class="btn btn-primary">
+
+Search
+
+</button>
+
+</div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Age</th>
+
+<th>Phone</th>
+
+<th>Class</th>
+
+<th>View</th>
+
+<th>Edit</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.id }}</td>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.email }}</td>
+
+<td>{{ student.age }}</td>
+
+<td>{{ student.phone }}</td>
+
+<td>{{ student.student_class }}</td>
+
+<td>
+
+<a
+href="{% url 'student_detail' student.pk %}"
+class="btn btn-info btn-sm">
+
+View
+
+</a>
+
+</td>
+
+<td>
+
+<a
+href="{% url 'student_update' student.pk %}"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="8">
+
+No Student Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<nav>
+
+<ul class="pagination">
+
+{% if page_obj.has_previous %}
+
+<li class="page-item">
+
+<a
+class="page-link"
+href="?page={{ page_obj.previous_page_number }}">
+
+Previous
+
+</a>
+
+</li>
+
+{% endif %}
+
+<li class="page-item active">
+
+<span class="page-link">
+
+{{ page_obj.number }}
+
+</span>
+
+</li>
+
+{% if page_obj.has_next %}
+
+<li class="page-item">
+
+<a
+class="page-link"
+href="?page={{ page_obj.next_page_number }}">
+
+Next
+
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+{% endblock %}

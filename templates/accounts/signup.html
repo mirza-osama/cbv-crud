@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+
+Teacher Signup
+
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+<h3>
+
+Teacher Signup
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+{% for field in form %}
+
+<div class="mb-3">
+
+<label class="form-label">
+
+{{ field.label }}
+
+</label>
+
+{{ field }}
+
+<div class="text-danger">
+
+{{ field.errors }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+<button
+
+class="btn btn-success">
+
+Signup
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %} 
